@@ -1,0 +1,9 @@
+services:
+  db:
+    image: mysql:8
+    container_name: app-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: helfy
+    volumes:
+      - ./mysql:/docker-entrypoint-initdb.d

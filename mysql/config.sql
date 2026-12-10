@@ -1,0 +1,16 @@
+CREATE DATABASE IF NOT EXISTS app_db;
+USE app_db;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT PRIMARY KEY,
+  name VARCHAR(100)
+);
+
+CREATE TABLE IF NOT EXISTS products (
+  id INT PRIMARY KEY,
+  name VARCHAR(100),
+  price INT
+);
+
+CREATE USER IF NOT EXISTS 'appuser'@'%' IDENTIFIED BY 'apppassword';
+GRANT SELECT, INSERT, UPDATE, DELETE ON app_db.* TO 'appuser'@'%';
